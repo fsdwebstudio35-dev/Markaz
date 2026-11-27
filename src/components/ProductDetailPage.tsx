@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { PRODUCTS, ProductItem } from '../data/markazData';
 import { Lang } from '../data/translations';
+import { SafeImage } from './SafeImage';
 
 interface ProductDetailPageProps {
   product: ProductItem;
@@ -78,7 +79,7 @@ export const ProductDetailPage: React.FC<ProductDetailPageProps> = ({
                     selectedImgIdx === idx ? 'border-[#02BC87] ring-2 ring-[#02BC87]/30' : 'border-[#E4E7EC] opacity-80 hover:opacity-100'
                   }`}
                 >
-                  <img src={img} alt="" className="h-full w-full object-cover" />
+                  <SafeImage src={img} alt="" className="h-full w-full object-cover" />
                 </button>
               ))}
             </div>
@@ -91,7 +92,7 @@ export const ProductDetailPage: React.FC<ProductDetailPageProps> = ({
                 {selectedImgIdx + 1}/38
               </span>
 
-              <img
+              <SafeImage
                 src={galleryImages[selectedImgIdx]}
                 alt={product.title}
                 className="h-full w-full object-cover"
@@ -151,7 +152,7 @@ export const ProductDetailPage: React.FC<ProductDetailPageProps> = ({
                       selectedColor === idx ? 'border-[#02BC87] ring-2 ring-[#02BC87]/30 scale-105' : 'border-[#D0D5DD] opacity-80 hover:opacity-100'
                     }`}
                   >
-                    <img src={c.img} alt={c.name} className="h-full w-full object-cover" />
+                    <SafeImage src={c.img} alt={c.name} className="h-full w-full object-cover" />
                   </button>
                 ))}
               </div>
@@ -324,7 +325,7 @@ export const ProductDetailPage: React.FC<ProductDetailPageProps> = ({
                 className="group flex w-[170px] sm:w-[200px] shrink-0 snap-start flex-col overflow-hidden rounded-xl border border-[#D0D5DD] bg-white transition-colors hover:border-[#27AE60] cursor-pointer"
               >
                 <div className="relative aspect-square overflow-hidden bg-[#F5F7FA]">
-                  <img src={p.image} alt={p.title} className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-[1.03]" />
+                  <SafeImage src={p.image} alt={p.title} className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-[1.03]" />
                 </div>
                 <div className="flex flex-1 flex-col p-3">
                   <span className="text-[15px] font-extrabold text-[#070A56]">

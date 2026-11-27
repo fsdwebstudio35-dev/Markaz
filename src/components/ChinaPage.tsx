@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { PRODUCTS, ProductItem } from '../data/markazData';
 import { Lang } from '../data/translations';
+import { SafeImage } from './SafeImage';
 
 interface ChinaPageProps {
   lang: Lang;
@@ -170,7 +171,7 @@ export const ChinaPage: React.FC<ChinaPageProps> = ({
                 className="group flex flex-col overflow-hidden rounded-md border border-[#D0D5DD] bg-white transition-colors hover:border-[#27AE60] cursor-pointer"
               >
                 <div className="relative aspect-square overflow-hidden bg-[#F5F7FA]">
-                  <img
+                  <SafeImage
                     src={product.image}
                     alt={product.title}
                     loading="lazy"

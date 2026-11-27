@@ -7,6 +7,7 @@ import {
   ProductItem,
 } from '../data/markazData';
 import { COPY, Lang } from '../data/translations';
+import { SafeImage } from './SafeImage';
 
 interface HomePageProps {
   lang: Lang;
@@ -44,7 +45,7 @@ export const HomePage: React.FC<HomePageProps> = ({
       className="group flex w-[150px] shrink-0 snap-start flex-col overflow-hidden rounded-md border border-[#D0D5DD] bg-white transition-colors hover:border-[#27AE60] sm:w-[185px]"
     >
       <div className="relative aspect-square overflow-hidden bg-[#F5F7FA]">
-        <img
+        <SafeImage
           src={product.image}
           alt={product.title}
           loading="lazy"
@@ -464,7 +465,7 @@ export const HomePage: React.FC<HomePageProps> = ({
                 }}
               >
                 <span className="flex aspect-square items-center justify-center overflow-hidden rounded-full border border-[#EAECF0] bg-white transition-colors group-hover:border-[#02BC87]">
-                  <img
+                  <SafeImage
                     src={cat.image}
                     alt={cat.name}
                     width={220}

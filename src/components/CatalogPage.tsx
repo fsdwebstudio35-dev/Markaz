@@ -1,6 +1,7 @@
 import React, { useState, useMemo } from 'react';
 import { CATEGORIES, PRODUCTS, ProductItem } from '../data/markazData';
 import { Lang } from '../data/translations';
+import { SafeImage } from './SafeImage';
 
 interface CatalogPageProps {
   lang: Lang;
@@ -174,7 +175,7 @@ export const CatalogPage: React.FC<CatalogPageProps> = ({
                         : 'border-[#EAECF0] group-hover:border-[#02BC87]'
                     }`}
                   >
-                    <img
+                    <SafeImage
                       src={cat.image}
                       alt={cat.name}
                       className="h-full w-full object-cover object-top"
@@ -250,7 +251,7 @@ export const CatalogPage: React.FC<CatalogPageProps> = ({
                 className="group flex flex-col overflow-hidden rounded-md border border-[#D0D5DD] bg-white transition-colors hover:border-[#27AE60] cursor-pointer"
               >
                 <div className="relative aspect-square overflow-hidden bg-[#F5F7FA]">
-                  <img
+                  <SafeImage
                     src={product.image}
                     alt={product.title}
                     loading="lazy"
