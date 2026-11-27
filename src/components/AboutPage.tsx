@@ -1,5 +1,6 @@
 import React, { useEffect } from 'react';
 import { Lang } from '../data/translations';
+import { SafeImage } from './SafeImage';
 
 interface AboutPageProps {
   lang: Lang;
@@ -186,7 +187,7 @@ export const AboutPage: React.FC<AboutPageProps> = ({
                   </h1>
                   <div className="about-hero__cards">
                     <div className="about-hero__card">
-                      <img
+                      <SafeImage
                         src="/static-pages/about/66c341b7bf7a75f5ac3d97c2_mission-icon.svg"
                         alt=""
                         width="50"
@@ -203,7 +204,7 @@ export const AboutPage: React.FC<AboutPageProps> = ({
                       </p>
                     </div>
                     <div className="about-hero__card">
-                      <img
+                      <SafeImage
                         src="/static-pages/about/66c341b7bf7a75f5ac3d9796_vision-icon.svg"
                         alt=""
                         width="50"
@@ -221,7 +222,7 @@ export const AboutPage: React.FC<AboutPageProps> = ({
                     </div>
                   </div>
                 </div>
-                <img
+                <SafeImage
                   src="/static-pages/about/66c341b6bf7a75f5ac3d9499_about-hero.png"
                   alt="Markaz modern architecture"
                   className="about-hero__image"
@@ -246,7 +247,7 @@ export const AboutPage: React.FC<AboutPageProps> = ({
                     }`}
                   >
                     <div className="about-value__image-wrap">
-                      <img
+                      <SafeImage
                         src={val.image}
                         alt={val.title}
                         loading="lazy"
@@ -260,7 +261,7 @@ export const AboutPage: React.FC<AboutPageProps> = ({
                       <div className="about-check__list">
                         {val.items.map((item, itemIdx) => (
                           <div key={itemIdx} className="about-check__item">
-                            <img
+                            <SafeImage
                               src="/static-pages/about/66c3429f409b3d6424bb7920_check-icon.svg"
                               alt=""
                               loading="lazy"
@@ -421,7 +422,7 @@ export const AboutPage: React.FC<AboutPageProps> = ({
               </h2>
               <div className="about-culture__gallery">
                 {cultureImages.map((src, i) => (
-                  <img
+                  <SafeImage
                     key={i}
                     src={src}
                     alt="Markaz team culture"
