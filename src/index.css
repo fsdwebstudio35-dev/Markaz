@@ -1,0 +1,471 @@
+@import "tailwindcss";
+
+:root {
+  --font-nunito: "Nunito Sans", "Noto Sans Arabic", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+}
+
+body {
+  font-family: var(--font-nunito);
+  color: #101828;
+  background-color: #ffffff;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  margin: 0;
+}
+
+/* Exact Markaz static navbar & button system */
+.static-navbar {
+  z-index: 1000;
+  background-color: #f3f4f5;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1rem 6.5rem;
+  display: flex;
+  position: sticky;
+  top: 0;
+  font-family: var(--font-nunito);
+}
+
+.nav_container {
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+  max-width: 100%;
+  display: flex;
+}
+
+.nav_wrapper {
+  flex: 1;
+  align-items: center;
+  gap: 1rem;
+  display: flex;
+}
+
+.brand {
+  align-items: center;
+  text-decoration: none;
+  display: flex;
+  flex-shrink: 0;
+}
+
+.brand.on_mobile {
+  display: none;
+}
+
+.markaz_logo {
+  width: auto;
+  max-height: 40px;
+}
+
+.nav-menu {
+  align-items: center;
+  gap: 0.25rem;
+  margin-left: 1rem;
+  display: flex;
+}
+
+[dir="rtl"] .nav-menu {
+  margin-left: 0;
+  margin-right: 1rem;
+}
+
+.nav_link {
+  color: #1e1e1e;
+  white-space: nowrap;
+  cursor: pointer;
+  background: transparent;
+  border: none;
+  padding: 0.5rem 0.75rem;
+  font-size: 0.875rem;
+  font-weight: 600;
+  line-height: 100%;
+  text-decoration: none;
+  transition: color 0.2s;
+  display: inline-block;
+}
+
+.nav_link:hover {
+  color: #499900;
+}
+
+.dropdown {
+  position: relative;
+}
+
+.dropdown_toggle {
+  cursor: pointer;
+  color: #1e1e1e;
+  background: transparent;
+  border: none;
+  align-items: center;
+  gap: 0.25rem;
+  padding: 0.5rem 0.75rem;
+  font-family: inherit;
+  font-size: 0.875rem;
+  font-weight: 600;
+  display: flex;
+  white-space: nowrap;
+}
+
+.dropdown_toggle:hover {
+  color: #499900;
+}
+
+.text_label_md {
+  font-size: 0.875rem;
+  font-weight: 500;
+}
+
+.dropdown_icon {
+  transition: transform 0.2s;
+}
+
+.dropdown_icon--open {
+  transform: rotate(180deg);
+}
+
+.dropdown_list {
+  z-index: 100;
+  background: #ffffff;
+  border-radius: 8px;
+  min-width: 210px;
+  padding: 0.5rem 0;
+  position: absolute;
+  top: 100%;
+  left: 0;
+  box-shadow: 0 4px 16px #0000001f;
+}
+
+[dir="rtl"] .dropdown_list {
+  left: auto;
+  right: 0;
+}
+
+.dropdown_link {
+  padding: 0.75rem 1rem;
+  font-size: 0.875rem;
+  display: block;
+  width: 100%;
+  text-align: left;
+}
+
+[dir="rtl"] .dropdown_link {
+  text-align: right;
+}
+
+.dropdown_list--closed {
+  display: none;
+}
+
+.hamburger_wrapper {
+  cursor: pointer;
+  z-index: 1001;
+  background: transparent;
+  border: none;
+  flex-direction: column;
+  gap: 5px;
+  padding: 8px;
+  display: none;
+  position: relative;
+}
+
+.hamburger_line {
+  background-color: #1e1e1e;
+  width: 22px;
+  height: 2px;
+  transition: all 0.3s;
+}
+
+.line_wrapper {
+  display: flex;
+}
+
+.hamburger_wrapper--open .hamburger_line.up {
+  transform: rotate(45deg) translate(5px, 5px);
+}
+
+.hamburger_wrapper--open .line_wrapper .hamburger_line {
+  opacity: 0;
+}
+
+.hamburger_wrapper--open .hamburger_line.lower {
+  transform: rotate(-45deg) translate(5px, -5px);
+}
+
+.markaz_primay_button {
+  color: #000c;
+  cursor: pointer;
+  white-space: nowrap;
+  background-color: #92d951;
+  border: none;
+  border-radius: 1.5rem;
+  justify-content: center;
+  align-items: center;
+  padding: 0.75rem 1rem;
+  font-family: inherit;
+  font-size: 1rem;
+  font-weight: 600;
+  line-height: 100%;
+  text-decoration: none;
+  transition: background-color 0.2s;
+  display: inline-flex;
+  flex-shrink: 0;
+}
+
+.markaz_primay_button:hover {
+  background-color: #aae571;
+}
+
+.markaz_primay_button.on_mobile {
+  display: none;
+}
+
+.markaz_primay_button.on_destop {
+  display: inline-flex;
+}
+
+.nav-overlay {
+  z-index: 998;
+  background: #0000004d;
+  position: fixed;
+  inset: 0;
+}
+
+.spacing_mobile {
+  display: none;
+}
+
+@media screen and (max-width: 1200px) {
+  .static-navbar {
+    padding: 1rem 3.75rem;
+  }
+}
+
+@media screen and (max-width: 991px) {
+  .static-navbar {
+    padding: 1rem 1.5rem;
+  }
+  .brand.on_mobile {
+    display: flex;
+  }
+  .nav_wrapper .brand {
+    display: none;
+  }
+  .hamburger_wrapper {
+    display: flex;
+  }
+  .markaz_primay_button.on_destop {
+    display: none;
+  }
+  .nav-menu {
+    z-index: 999;
+    background: #ffffff;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0;
+    width: 280px;
+    padding: 5rem 1.5rem 2rem;
+    display: none;
+    position: fixed;
+    top: 0;
+    bottom: 0;
+    right: 0;
+    margin-left: 0;
+    overflow-y: auto;
+    box-shadow: -4px 0 16px #0000001a;
+  }
+  .nav-menu--open {
+    display: flex;
+  }
+  .nav_link {
+    width: 100%;
+    padding: 0.75rem 0;
+    font-size: 1rem;
+    text-align: left;
+  }
+  .dropdown {
+    width: 100%;
+  }
+  .dropdown_toggle {
+    width: 100%;
+    justify-content: space-between;
+    padding: 0.75rem 0;
+    font-size: 1rem;
+  }
+  .dropdown_list {
+    box-shadow: none;
+    background: transparent;
+    padding-left: 1rem;
+    position: static;
+  }
+  .markaz_primay_button.on_mobile {
+    margin-top: 1rem;
+    display: inline-flex;
+    width: 100%;
+  }
+  .spacing_mobile {
+    height: 1rem;
+    display: block;
+  }
+}
+
+/* Exact Markaz Hero animations, grain overlay & particles */
+.grain-overlay {
+  position: relative;
+}
+
+.grain-overlay::after {
+  content: "";
+  pointer-events: none;
+  opacity: 0.14;
+  mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  position: absolute;
+  inset: 0;
+}
+
+@keyframes hero-blob-1 {
+  0%, 100% {
+    transform: translate(0, 0) scale(1);
+  }
+  50% {
+    transform: translate(-26px, 20px) scale(1.08);
+  }
+}
+
+@keyframes hero-blob-2 {
+  0%, 100% {
+    transform: translate(0, 0) scale(1);
+  }
+  50% {
+    transform: translate(22px, -16px) scale(1.1);
+  }
+}
+
+@keyframes hero-blob-3 {
+  0%, 100% {
+    transform: translate(0, 0) scale(1);
+  }
+  50% {
+    transform: translate(16px, 22px) scale(0.93);
+  }
+}
+
+@keyframes hero-blob-4 {
+  0%, 100% {
+    transform: translate(0, 0) scale(1);
+  }
+  50% {
+    transform: translate(-18px, -14px) scale(1.07);
+  }
+}
+
+@keyframes hero-drift {
+  0% {
+    transform: translate(0, 0);
+  }
+  25% {
+    transform: translate3d(var(--p-dx, 18px), calc(var(--p-dy, -28px) * 0.45), 0);
+  }
+  50% {
+    transform: translate3d(calc(var(--p-dx, 18px) * 0.35), var(--p-dy, -28px), 0);
+  }
+  75% {
+    transform: translate3d(calc(var(--p-dx, 18px) * -0.7), calc(var(--p-dy, -28px) * 0.5), 0);
+  }
+  100% {
+    transform: translate(0, 0);
+  }
+}
+
+@keyframes hero-blink {
+  0%, 100% {
+    opacity: var(--p-floor, 0.12);
+  }
+  10% {
+    opacity: var(--p-floor, 0.12);
+  }
+  60% {
+    opacity: var(--p-op, 0.95);
+  }
+  72% {
+    opacity: var(--p-op, 0.95);
+  }
+}
+
+@keyframes hero-rise {
+  0% {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes hero-rise-lcp {
+  0% {
+    transform: translateY(14px);
+  }
+  100% {
+    transform: translateY(0);
+  }
+}
+
+.hero-blob-1 {
+  animation: 24s ease-in-out infinite hero-blob-1;
+}
+
+.hero-blob-2 {
+  animation: 28s ease-in-out infinite hero-blob-2;
+}
+
+.hero-blob-3 {
+  animation: 30s ease-in-out infinite hero-blob-3;
+}
+
+.hero-blob-4 {
+  animation: 26s ease-in-out infinite hero-blob-4;
+}
+
+.hero-particle {
+  background: var(--p-color, #dcff96fa);
+  box-shadow: 0 0 var(--p-glow, 16px) var(--p-spread, 3px) var(--p-color, #dcff96d9);
+  opacity: 0;
+  animation:
+    hero-drift var(--p-dur, 18s) ease-in-out var(--p-delay, 0s) infinite,
+    hero-blink var(--p-blink, 3.6s) ease-in-out var(--p-blink-delay, 0s) infinite backwards;
+  border-radius: 9999px;
+  position: absolute;
+}
+
+.hero-rise {
+  opacity: 0;
+  animation: 0.6s cubic-bezier(0.22, 0.61, 0.36, 1) both hero-rise;
+  animation-delay: var(--rise-delay, 0s);
+}
+
+.hero-rise-lcp {
+  animation: 0.6s cubic-bezier(0.22, 0.61, 0.36, 1) both hero-rise-lcp;
+  animation-delay: var(--rise-delay, 0s);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-blob-1,
+  .hero-blob-2,
+  .hero-blob-3,
+  .hero-blob-4 {
+    animation: none;
+  }
+  .hero-particle {
+    opacity: calc(var(--p-op, 0.85) * 0.5);
+    animation: none;
+  }
+  .hero-rise,
+  .hero-rise-lcp {
+    opacity: 1;
+    animation: none;
+    transform: none;
+  }
+}
