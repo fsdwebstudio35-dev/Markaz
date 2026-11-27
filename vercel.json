@@ -1,0 +1,8 @@
+{
+  "rewrites": [
+    {
+      "source": "/((?!assets/|static-pages/|shop-images/|blog-images/|markaz/|favicon|manifest|.*\\..*).*)",
+      "destination": "/index.html"
+    }
+  ]
+}

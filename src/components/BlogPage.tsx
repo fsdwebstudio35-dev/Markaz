@@ -5,6 +5,7 @@ import {
   BlogPostCard,
 } from '../data/blogData';
 import { Lang } from '../data/translations';
+import { SafeImage } from './SafeImage';
 
 interface BlogPageProps {
   lang: Lang;

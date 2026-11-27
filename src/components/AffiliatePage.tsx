@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { Lang } from '../data/translations';
+import { SafeImage } from './SafeImage';
 
 interface AffiliatePageProps {
   lang: Lang;
@@ -200,34 +201,18 @@ export const AffiliatePage: React.FC<AffiliatePageProps> = ({
             </div>
           </div>
 
-          <div className="flex justify-center">
-            <div className="bg-gradient-to-br from-[#0B1066] to-[#040638] p-6 rounded-3xl border border-white/15 shadow-2xl w-full max-w-md relative">
-              <div className="absolute -top-4 -right-4 bg-[#02BC87] text-[#070A56] font-extrabold text-xs px-4 py-1.5 rounded-full shadow-lg">
+          <div className="relative flex justify-center items-center">
+            <div className="relative w-full max-w-[480px]">
+              <span className="absolute top-6 left-6 z-10 rounded-full bg-white px-3.5 py-1.5 text-xs font-extrabold text-[#070A56] shadow-lg border border-[#E4E7EC] flex items-center gap-1.5">
+                <span className="h-2 w-2 rounded-full bg-[#02BC87]" />
                 No website
-              </div>
-              <div className="space-y-4">
-                <div className="flex items-center justify-between bg-white/10 p-4 rounded-2xl">
-                  <span className="text-sm font-bold">Affiliate Dashboard</span>
-                  <span className="text-xs text-[#8FF82E] font-bold">Active ✨</span>
-                </div>
-                <div className="bg-white/5 p-4 rounded-2xl space-y-2 border border-white/10">
-                  <span className="text-xs text-gray-400">Total Earnings</span>
-                  <div className="text-2xl font-extrabold text-[#8FF82E]">PKR 34,500</div>
-                  <div className="w-full bg-white/20 h-2 rounded-full overflow-hidden">
-                    <div className="bg-[#8FF82E] h-full w-3/4" />
-                  </div>
-                </div>
-                <div className="grid grid-cols-2 gap-3">
-                  <div className="bg-white/5 p-3 rounded-xl border border-white/10">
-                    <span className="text-[11px] text-gray-400">Discount Code</span>
-                    <div className="text-sm font-bold text-white mt-0.5">MARKAZ20</div>
-                  </div>
-                  <div className="bg-white/5 p-3 rounded-xl border border-white/10">
-                    <span className="text-[11px] text-gray-400">Referral Orders</span>
-                    <div className="text-sm font-bold text-white mt-0.5">142 orders</div>
-                  </div>
-                </div>
-              </div>
+              </span>
+              <SafeImage
+                src="/affiliate-hero.webp"
+                alt="Markaz Affiliate Program — earn in PKR"
+                className="w-full object-contain drop-shadow-2xl"
+                loading="eager"
+              />
             </div>
           </div>
         </div>

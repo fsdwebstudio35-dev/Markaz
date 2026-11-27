@@ -1,10 +1,11 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
+import { getMirrorUrl } from '../data/imageMirrors';
 
 interface SafeImageProps extends React.ImgHTMLAttributes<HTMLImageElement> {
   fallbackSrc?: string;
 }
 
-const UNSPLASH_FALLBACKS = [
+const CURATED_FALLBACKS = [
   'https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=600&auto=format&fit=crop&q=80',
   'https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=600&auto=format&fit=crop&q=80',
   'https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=600&auto=format&fit=crop&q=80',
@@ -23,22 +24,37 @@ export const SafeImage: React.FC<SafeImageProps> = ({
   fallbackSrc,
   ...props
 }) => {
-  // Pick a deterministic fallback based on alt text length
-  const fallbackIndex = alt ? alt.split('').reduce((acc, char) => acc + char.charCodeAt(0), 0) % UNSPLASH_FALLBACKS.length : 0;
-  const defaultFallback = UNSPLASH_FALLBACKS[fallbackIndex];
+  const fallbackIndex = alt
+    ? alt.split('').reduce((acc, char) => acc + char.charCodeAt(0), 0) % CURATED_FALLBACKS.length
+    : 0;
+  const genericFallback = CURATED_FALLBACKS[fallbackIndex];
 
-  const [currentSrc, setCurrentSrc] = useState(src || defaultFallback);
-  const [hasError, setHasError] = useState(false);
+  // Build candidate chain
+  const mirror = src ? getMirrorUrl(src) : null;
+  const candidates: string[] = [];
+
+  if (src) candidates.push(src);
+  if (mirror && mirror !== src) candidates.push(mirror);
+  if (fallbackSrc && !candidates.includes(fallbackSrc)) candidates.push(fallbackSrc);
+  if (!candidates.includes(genericFallback)) candidates.push(genericFallback);
+
+  const [attemptIndex, setAttemptIndex] = useState(0);
+
+  // Reset attempt if src changes
+  useEffect(() => {
+    setAttemptIndex(0);
+  }, [src]);
+
+  const currentCandidate = candidates[attemptIndex] || genericFallback;
 
   return (
     <img
       {...props}
-      src={hasError ? (fallbackSrc || defaultFallback) : currentSrc}
-      alt={alt || 'Markaz Product'}
+      src={currentCandidate}
+      alt={alt || 'Markaz'}
       onError={() => {
-        if (!hasError) {
-          setHasError(true);
-          setCurrentSrc(fallbackSrc || defaultFallback);
+        if (attemptIndex < candidates.length - 1) {
+          setAttemptIndex((prev) => prev + 1);
         }
       }}
     />
