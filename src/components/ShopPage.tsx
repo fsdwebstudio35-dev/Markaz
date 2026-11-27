@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { ALL_SHOP_PRODUCTS, SHOP_CATEGORIES, ShopProduct } from '../data/shopData';
 import { Lang } from '../data/translations';
+import { SafeImage } from './SafeImage';
 
 interface ShopPageProps {
   lang: Lang;
@@ -254,7 +255,7 @@ export const ShopPage: React.FC<ShopPageProps> = ({
                 className="group flex flex-col items-center text-center cursor-pointer"
               >
                 <div className="w-16 h-16 sm:w-20 sm:h-20 rounded-full bg-white border border-gray-200 shadow-sm flex items-center justify-center p-2 group-hover:border-[#02BC87] group-hover:shadow-md transition-all">
-                  <img src={cat.image} alt={cat.name} className="w-12 h-12 object-contain group-hover:scale-110 transition-transform" />
+                  <SafeImage src={cat.image} alt={cat.name} className="w-12 h-12 object-contain group-hover:scale-110 transition-transform" />
                 </div>
                 <span className="mt-2 text-xs font-medium text-[#344054] line-clamp-1">{cat.name}</span>
               </div>
@@ -380,7 +381,7 @@ export const ShopPage: React.FC<ShopPageProps> = ({
                     >
                       <svg width="14" height="14" viewBox="0 0 24 24" fill={wishlist[p.id] ? '#E11D48' : 'none'} stroke="currentColor" strokeWidth="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
                     </button>
-                    <img src={p.image} alt={p.title} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" />
+                    <SafeImage src={p.image} alt={p.title} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" />
                   </div>
                   <div>
                     <h3 className="text-xs font-medium text-[#1D2939] line-clamp-2 h-8">{p.title}</h3>
@@ -419,7 +420,7 @@ export const ShopPage: React.FC<ShopPageProps> = ({
                 className="group relative bg-white border border-gray-200 rounded-2xl p-3 shadow-sm hover:shadow-md transition-all cursor-pointer flex flex-col justify-between"
               >
                 <div className="relative aspect-[3/4] bg-gray-100 rounded-xl overflow-hidden mb-2">
-                  <img src={p.image} alt={p.title} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" />
+                  <SafeImage src={p.image} alt={p.title} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" />
                 </div>
                 <div>
                   <h3 className="text-xs font-medium text-[#1D2939] line-clamp-2 h-8">{p.title}</h3>
